@@ -67,9 +67,20 @@ def document(l,key,title,desc,body, legacy=False, route=None, scripts='',swap=No
 '''
 
 PROJECTS = (
-    ('ZZPersHub',('Gratis','Free'),('Facturen maken en je administratie bijhouden als zelfstandig ondernemer.','Create invoices and keep track of your books as a freelancer.'),'https://zzpershub.nl/',('Naar ZZPersHub ↗','Open ZZPersHub ↗')),
-    ('DutchFlow',('Gratis leerplatform','Free learning platform'),('Nederlands oefenen met lessen, oefeningen en een toets om je niveau te bepalen.','Practise Dutch with lessons, exercises and a placement test.'),None,('In ontwikkeling','In development')),
-    ('BerlaRose',('Winkel in voorbereiding','Shop in preparation'),('Een aparte webwinkel voor sieraden en accessoires, met Nederland als eerste markt.','A separate jewellery and accessories shop, starting in the Netherlands.'),'https://berlarose.com/',('Bekijk BerlaRose ↗','View BerlaRose ↗')),
+    ('ZZPersHub',('Gratis voor zzp’ers','Free for freelancers'),
+     ('Voor wie na een werkdag nog een factuur moet versturen. Maak je factuur, houd je uitgaven bij en zie welke betalingen nog openstaan.',
+      'For anyone who still has an invoice to send after work. Create it, track your expenses and see what you’re still owed.'),
+     'https://zzpershub.nl/',('Naar ZZPersHub ↗','Open ZZPersHub ↗')),
+    ('DutchFlow',('Gratis · in ontwikkeling','Free · in development'),
+     ('Nederlands voor gewone situaties: een afspraak verzetten, een brief van de gemeente lezen of iets uitleggen op je werk. Je oefent op je eigen niveau, met uitleg in het Arabisch.',
+      'Dutch for everyday situations: rescheduling an appointment, reading a council letter or explaining something at work. Practise at your level, with explanations in Arabic.'),
+     None,('Publicatie volgt','Link not available yet')),
+)
+SHOP = (
+    ('BerlaRose',('Winkel in voorbereiding','Shop in preparation'),
+     ('Onze aparte webwinkel voor sieraden en accessoires. We bereiden de eerste collectie en de lancering in Nederland voor.',
+      'Our separate jewellery and accessories shop. We’re preparing the first collection and launch in the Netherlands.'),
+     'https://berlarose.com/',('Bekijk BerlaRose ↗','View BerlaRose ↗')),
 )
 TOOLS = (
     ('Factuur maken','Create an invoice','Maak en print een factuur, zonder account.','Create and print an invoice without an account.','/free-tools/factuur-generator/'),
@@ -113,21 +124,30 @@ def intro(l, k, title, lead):
 def contact_note(l):
     return f'<div class="shell note"><div><h2>{tr(l,"Wat zou jou tijd besparen?","What would save you time?")}</h2><p>{tr(l,"Gebruik je een van onze tools? Vertel ons wat je mist of waar je vastloopt.","Using one of our tools? Tell us what is missing or where you get stuck.")}</p></div>{link(pth("contact",l),tr(l,"Schrijf ons ↗","Get in touch ↗"),"under")}</div>'
 
+def studio(l):
+    head = tr(l,'Waarom we onze tools gratis maken','Why we make our tools free')
+    copy = tr(l,
+        'Wie net voor zichzelf begint of Nederlands leert, heeft al genoeg uit te zoeken. Daarom bouwen we software die je meteen kunt proberen. Voor een losse factuur, offerte of btw-berekening heb je zelfs geen account nodig. Wat we verder bouwen, begint bij wat gebruikers in hun werk of lessen tegenkomen.',
+        'Starting out as a freelancer or learning Dutch already takes enough work. We build software you can try straight away. You don’t even need an account to make a one-off invoice or quote, or to calculate VAT. What we build next starts with the problems people run into at work or in class.')
+    return f'<section class="shell note" aria-label="{head}"><div><p class="label">MHM IT</p><h2>{head}</h2><p>{copy}</p></div>{link(pth("about",l),NAMES["about"][l]+" ↗","under")}</section>'
+
 def home(l):
-    h = tr(l,'Een factuur maken. <em>Nederlands leren.</em>','Make an invoice. <em>Learn Dutch.</em>')
-    lead = tr(l,'Maak een factuur, oefen je Nederlands of regel iets voor je bedrijf. MHM IT bouwt praktische producten voor ondernemers en lerenden in Nederland.','Make an invoice, practise Dutch or handle a task for your business. MHM IT builds practical products for entrepreneurs and learners in the Netherlands.')
-    thumb=THUMB if l==0 else THUMB.replace('Berekenen · organiseren · oefenen','Calculate · organise · practise')
-    out=f'<section class="shell hero-mhm"><div><p class="label">MHM IT / Alkmaar</p><h1>{h}</h1><p class="lede">{lead}</p><div class="actions">{link("#projecten",tr(l,"Bekijk de projecten","Explore the projects"),"cta")}{link(pth("tools",l),NAMES["tools"][l]+" ↗","under")}</div></div>{thumb}</section>'
-    out+=f'<section class="shell section-mhm" id="projecten">{section_heading(l,"01 / MHM IT",tr(l,"Onze projecten","Our projects"),tr(l,"Van dagelijkse administratie tot leren en winkelen.","From everyday admin to learning and shopping."))}{rows(l,PROJECTS)}</section>'
-    out+=f'<section class="shell section-mhm">{section_heading(l,"02 / MHM IT",tr(l,"Direct aan de slag","Use a free tool now"))}{tool_rows(l)}</section>'
+    h = tr(l,'Iets opbouwen <em>in Nederland.</em>','Building something <em>in the Netherlands.</em>')
+    lead = tr(l,'MHM IT is een softwarestudio in Alkmaar. We bouwen onze eigen producten: gratis boekhoudsoftware voor zelfstandigen en een gratis leerplatform voor mensen die Nederlands willen leren.','MHM IT is a software studio in Alkmaar. We build our own products: free bookkeeping software for freelancers and a free platform for people learning Dutch.')
+    thumb=THUMB.replace('Berekenen · organiseren · oefenen',tr(l,'Vanuit Alkmaar, voor Nederland','Built in Alkmaar, for the Netherlands'))
+    out=f'<section class="shell hero-mhm"><div><p class="label">{tr(l,"Softwarestudio · Alkmaar","Software studio · Alkmaar")}</p><h1>{h}</h1><p class="lede">{lead}</p><div class="actions">{link("#projecten",tr(l,"Bekijk wat we bouwen","See what we build"),"cta")}{link(pth("about",l),NAMES["about"][l]+" ↗","under")}</div></div>{thumb}</section>'
+    out+=f'<section class="shell section-mhm" id="projecten">{section_heading(l,"01 / MHM IT",tr(l,"Onze software","Our software"))}{rows(l,PROJECTS)}</section>'
+    out+=studio(l)
+    out+=f'<section class="shell section-mhm">{section_heading(l,"02 / MHM IT",tr(l,"Een klus snel regelen","Take care of a quick task"),tr(l,"De losse tools kun je ook zonder account gebruiken.","These standalone tools work without an account."))}{tool_rows(l)}</section>'
+    out+=f'<section class="shell section-mhm">{section_heading(l,"03 / MHM IT",tr(l,"Ook van MHM IT","Also from MHM IT"))}{rows(l,SHOP)}</section>'
     return 'MHM IT',lead,out+contact_note(l)
 
 ABOUT = (
-    '<p>MHM IT bouwt en beheert digitale producten vanuit Alkmaar. Onze eerste gebruikers zijn zelfstandigen, kleine bedrijven en mensen die Nederlands leren.</p><h2>Hoe we werken</h2><p>We beginnen met één taak die tot nu toe te veel tijd kost. Daarna kijken we waar mensen terugkomen, wat onduidelijk blijft en wat we kunnen schrappen.</p>',
-    '<p>MHM IT builds and maintains digital products from Alkmaar. We start with freelancers, small businesses and people learning Dutch.</p><h2>How we work</h2><p>We start with one task that takes too much time. Then we look at where people come back, what still confuses them and what we can remove.</p>',
+    '<p>MHM IT is een softwarestudio in Alkmaar die eigen digitale producten bouwt. Met ZZPersHub helpen we zelfstandigen hun administratie bij te houden. Met DutchFlow oefenen nieuwkomers Nederlands aan de hand van situaties die ze buiten de les tegenkomen.</p><h2>Waarom deze twee projecten?</h2><p>We richten ons op mensen die iets nieuws opbouwen in Nederland. Voor de één begint dat met de eerste factuur. Voor de ander met een gesprek op het werk of een brief die thuis op de mat valt.</p><h2>Hoe we verder bouwen</h2><p>De software en lessen houden we gratis toegankelijk. We willen van gebruikers horen waar ze vastlopen, bijvoorbeeld wanneer een instelling onduidelijk is of wanneer een les nog niet helpt bij een echt gesprek. Die feedback bepaalt wat we als volgende verbeteren.</p>',
+    '<p>MHM IT is a software studio in Alkmaar that builds its own digital products. ZZPersHub helps freelancers keep track of their accounts. DutchFlow helps newcomers practise Dutch through situations they meet outside the classroom.</p><h2>Why these two projects?</h2><p>We work for people building something new in the Netherlands. For some it starts with their first invoice. For others it starts with a conversation at work or a letter that lands on the doormat.</p><h2>How we decide what to build next</h2><p>We keep the software and lessons free to use. We want to know when a setting is unclear or a lesson hasn’t prepared someone for a real conversation. That feedback tells us what to improve next.</p>',
 )
 COPY = {
-'about': (('Een kleine studio met eigen producten.','A small studio with its own products.'),('Software voor werk en leren in Nederland.','Software for working and learning in the Netherlands.'), ABOUT),
+'about': (('Over de studio achter de software.','Meet the studio behind the software.'),('Een softwarestudio in Alkmaar, met eigen producten voor ondernemers en taalleerders.','A software studio in Alkmaar building its own products for entrepreneurs and language learners.'), ABOUT),
 'services': (('Software voor terugkerend werk.','Software for recurring work.'),('We bouwen vooral eigen producten. Voor een concrete vraag werken we ook samen.','We focus on our own products and also collaborate on well-defined problems.'),(
     '<h2>Websites en tools</h2><p>Van een openbare rekentool tot een webwinkel. We spreken vooraf af voor wie het is en wat de eerste versie moet kunnen.</p><h2>Administratie en processen</h2><p>We helpen om handmatige stappen terug te brengen, bijvoorbeeld bij offertes, bestellingen of planningen.</p>',
     '<h2>Websites and tools</h2><p>From a public calculator to an online shop. We agree up front who it serves and what the first version must do.</p><h2>Admin and workflows</h2><p>We help reduce manual steps, for example when preparing quotes, handling orders or planning shifts.</p>')),
@@ -154,7 +174,7 @@ def listing(l,k):
         detail=tool_rows(l)
     else:
         h,desc=tr(l,('Wat we bouwen.','Producten voor werk, leren en winkelen. We geven aan wat al beschikbaar is en wat nog wordt getest.'),('What we build.','Products for work, learning and shopping. See what is available and what is still being tested.'))
-        detail=rows(l,PROJECTS)+section_heading(l,'02 / MHM IT',tr(l,'In voorbereiding','In the works'))+rows(l,ROADMAP)
+        detail=rows(l,PROJECTS)+section_heading(l,'02 / MHM IT',tr(l,'In voorbereiding','In the works'))+rows(l,ROADMAP)+section_heading(l,'03 / MHM IT',tr(l,'Ook van MHM IT','Also from MHM IT'))+rows(l,SHOP)
         detail=detail.replace('</div><div class="sect-head">','</div><div class="sect-head" style="margin-top:3rem">')
     return h,desc,intro(l,k,h,desc)+f'<section class="shell section-mhm" aria-label="{NAMES[k][l]}">{detail}</section>'
 
